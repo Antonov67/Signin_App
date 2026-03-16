@@ -1,5 +1,6 @@
 package com.example.signin_app;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Patterns;
 import android.view.View;
@@ -13,7 +14,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-public class MainActivity extends AppCompatActivity {
+public class SigninActivity extends AppCompatActivity {
 
     private EditText editTextEmail, editTextPassword;
     private Button buttonLogin;
@@ -22,7 +23,7 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_main);
+        setContentView(R.layout.activity_signin);
 
         editTextEmail = findViewById(R.id.editTextEmail);
         editTextPassword = findViewById(R.id.editTextPassword);
@@ -35,18 +36,18 @@ public class MainActivity extends AppCompatActivity {
                 String password  = editTextPassword.getText().toString().trim();
 
                 if (email.isEmpty() || password.isEmpty()){
-                    Toast.makeText(MainActivity.this, "Заполните все поля", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(SigninActivity.this, "Заполните все поля", Toast.LENGTH_SHORT).show();
                     return;
                 }
 
                 if (!isEmailValid(email)) {
-                    Toast.makeText(MainActivity.this, "Некорректный email", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(SigninActivity.this, "Некорректный email", Toast.LENGTH_SHORT).show();
                     editTextEmail.setError("Введите правильный email");
                     editTextEmail.requestFocus();
                     return;
                 }
 
-                Toast.makeText(MainActivity.this, "Успешный вход!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(SigninActivity.this, "Успешный вход!", Toast.LENGTH_SHORT).show();
 
             }
         });
@@ -63,4 +64,7 @@ public class MainActivity extends AppCompatActivity {
         return !email.isEmpty() && Patterns.EMAIL_ADDRESS.matcher(email).matches();
     }
 
+    public void toSignupActivity(View view) {
+        startActivity(new Intent(SigninActivity.this, SignupActivity.class));
+    }
 }
